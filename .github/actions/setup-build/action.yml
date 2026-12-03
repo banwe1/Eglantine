@@ -95,11 +95,14 @@ runs:
     # instead of staying cold until it merges.
     - name: Decide cache saving
       shell: bash
+      env:
+        INPUT_SAVE_CACHE: ${{ inputs.save-cache }}
+        GITHUB_REF: ${{ github.ref }}
       run: |
         set -euo pipefail
         save=false
-        if [ '${{ inputs.save-cache }}' = 'true' ] ||
-           [ '${{ github.ref }}' = 'refs/heads/nx2' ]; then
+        if [ "$INPUT_SAVE_CACHE" = 'true' ] ||
+           [ "$GITHUB_REF" = 'refs/heads/nx2' ]; then
           save=true
         fi
         echo "CACHE_SAVE=$save" >> "$GITHUB_ENV"
