@@ -184,11 +184,14 @@ jobs:
       # evicts other people's entries from the shared pool.
       - name: Decide cache saving
         shell: bash
+        env:
+          INPUT_SAVE_CACHE: ${{ inputs.save_cache }}
+          GITHUB_REF: ${{ github.ref }}
         run: |
           set -uo pipefail
           save=false
-          if [ '${{ inputs.save_cache }}' = 'true' ] ||
-             [ '${{ github.ref }}' = 'refs/heads/nx2' ]; then
+          if [ "$INPUT_SAVE_CACHE" = 'true' ] ||
+             [ "$GITHUB_REF" = 'refs/heads/nx2' ]; then
             save=true
           fi
           echo "CACHE_SAVE=$save" >> "$GITHUB_ENV"
